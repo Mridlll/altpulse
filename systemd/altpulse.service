@@ -1,0 +1,18 @@
+[Unit]
+Description=altpulse — rule-based signal scanner for Binance perpetuals
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=YOUR_USER
+WorkingDirectory=/home/YOUR_USER/altpulse
+EnvironmentFile=/home/YOUR_USER/altpulse/.env
+ExecStart=/home/YOUR_USER/altpulse/.venv/bin/python -m altpulse
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

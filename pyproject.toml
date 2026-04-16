@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "altpulse"
+version = "0.1.0"
+description = "Rule-based Binance perpetuals signal scanner with Telegram + Discord delivery"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Mridul Khanna" }]
+dependencies = [
+    "aiohttp>=3.9",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+altpulse = "altpulse.run:main"
+
+[tool.setuptools.packages.find]
+include = ["altpulse*"]
